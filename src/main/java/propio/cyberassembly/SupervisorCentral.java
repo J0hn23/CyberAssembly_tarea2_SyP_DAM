@@ -14,33 +14,50 @@ import java.util.concurrent.locks.ReentrantLock;
  *
  * @author Jonathan MOB
  */
-
 public class SupervisorCentral {
-    
-        Semaphore estaciones=new Semaphore(3);
-         
-        Semaphore registroCentral = new Semaphore(1);
-        
-        boolean superCalentamiento=false;
-        
-        int capacidadCintaBaterias=5;
-        
-        List<Integer> cinta=new ArrayList<>();
-        
-        ReentrantLock lockCinta;
-        
-        Condition cintaLlena;
-                
-        Condition cintaVacia;
+
+    Semaphore estacion = new Semaphore(3);//limita el numero de estaciones
+
+    Semaphore registroCentral = new Semaphore(1);//limitas el registro central a 1 y no podran acceder a el mas
+
+    boolean superCalentamiento = false;
+
+    int capacidadCintaBateria = 5;
+
+    List<Integer> cinta = new ArrayList<>();//Guardará lo que se esta haciendo en la cinta en cada espacio
+
+    ReentrantLock lockCinta;//Bloque a los hilos cuento queramos nosotros para que no acceda ningun otro
+
+    Condition cintaLlena;
+
+    Condition cintaVacia;
 
     public SupervisorCentral() {
-        
+
         lockCinta = new ReentrantLock();
-        cintaLlena=lockCinta.newCondition();
-        cintaVacia=lockCinta.newCondition();
+        cintaLlena = lockCinta.newCondition(); //este y cintaVacia son condiciones del ReentrantLock para bloquearlo o desbloquearlo
+        cintaVacia = lockCinta.newCondition();
     }
 
-        
-        
-         
+    public void suministroBaterisCinta() {
+
+        lockCinta.lock();
+
+        try {
+
+            while (capacidadCintaBateria == cinta.size()) {
+                cintaLlena.await(); //Detiene el hilo 
+            }
+
+            cinta.add(1);//Añade una bateria al array
+            cintaVacia.signal();//Manda la señal para desbloquear el lockCinta
+
+        } catch (InterruptedException iex) {
+            Thread.currentThread().interrupt();
+        } finally {
+            lockCinta.unlock();//Cuando acaba desbloquea , siempre se debe ejecutar
+        }
+
+    }
+
 }
