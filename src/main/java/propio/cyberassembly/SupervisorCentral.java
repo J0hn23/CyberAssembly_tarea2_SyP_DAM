@@ -21,6 +21,8 @@ public class SupervisorCentral {
     Semaphore registroCentral = new Semaphore(1);//limitas el registro central a 1 y no podran acceder a el mas
 
     boolean superCalentamiento = false;
+    
+    volatile boolean fabricaFuncinando= true;//Controla si la fabrica esta en funcionamiento y el volatile permite que se informe a los hilos del estado de la variable
 
     int capacidadCintaBateria = 5;
 
@@ -57,7 +59,21 @@ public class SupervisorCentral {
         } finally {
             lockCinta.unlock();//Cuando acaba desbloquea , siempre se debe ejecutar
         }
+    }
 
+    public void recogerBateria() {
+        lockCinta.lock();
+        try {
+            while (cinta.size() == 0) {
+                cintaVacia.await();
+            }
+            cinta.remove(1);
+            cintaLlena.signal();
+        } catch (InterruptedException iex) {
+            Thread.currentThread().interrupt();
+        } finally {
+            lockCinta.unlock();//Cuando acaba desbloquea , siempre se debe ejecutar
+        }
     }
 
 }

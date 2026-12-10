@@ -10,7 +10,16 @@ package propio.cyberassembly;
  */
 public class CyberAssembly {
 
+    public static SupervisorCentral sp;
+    
+    
     public static void main(String[] args) {
-        System.out.println("Hello World!");
+        
+        sp=new SupervisorCentral();
+        
+        AGVTask cargadorBaterias01=new AGVTask(sp);
+        
+        
+        
     }
 }

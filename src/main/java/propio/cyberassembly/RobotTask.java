@@ -6,8 +6,16 @@ package propio.cyberassembly;
 
 /**
  *
- * @author John
+ * @author Jonathan MOB
  */
-public class RobotTask {
+public class RobotTask extends Thread{
     
+    SupervisorCentral sc;
+    
+    public RobotTask(SupervisorCentral sc){
+        this.sc=sc;
+    }
+    
+    @Override
+    public void run(){}
 }
