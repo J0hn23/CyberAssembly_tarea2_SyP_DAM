@@ -13,22 +13,31 @@ import java.util.logging.Logger;
  * @author Jonathan MOB
  */
 public class AGVTask extends Thread {
-    
-    SupervisorCentral supervisor;
 
-    public AGVTask( SupervisorCentral supervisor) {
-        this.supervisor=supervisor;
+    SupervisorCentral supervisor;
+    
+
+    public AGVTask(SupervisorCentral supervisor) {
+        this.supervisor = supervisor;
     }
-  
-     @Override
-    public void run() {       
-        try {    
-            Thread.sleep(2000);
-        } catch (InterruptedException ex) {
-            Logger.getLogger(AGVTask.class.getName()).log(Level.SEVERE, null, ex);
-            System.out.println("Error en el sleep del suministrador de baterias");
+
+    @Override
+    public void run() {
+
+        while (supervisor.fabricaFuncinando) {
+
+           int id=supervisor.generadorIdBateria();
+
+            try {
+                Thread.sleep(3000);
+            } catch (InterruptedException ex) {
+                Logger.getLogger(AGVTask.class.getName()).log(Level.SEVERE, null, ex);
+                System.out.println("Error en el sleep del suministrador de baterias");
+                Thread.currentThread().interrupt();
+                break;
+            }
+            supervisor.suministroBateriasCinta(id);
+            
         }
-        supervisor.suministroBaterisCinta();
- 
     } 
 }

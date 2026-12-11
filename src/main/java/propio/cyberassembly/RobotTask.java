@@ -4,18 +4,36 @@
  */
 package propio.cyberassembly;
 
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
 /**
  *
  * @author Jonathan MOB
  */
+
 public class RobotTask extends Thread{
     
-    SupervisorCentral sc;
+    SupervisorCentral supervisor;
     
-    public RobotTask(SupervisorCentral sc){
-        this.sc=sc;
+    public RobotTask(SupervisorCentral supervisor){
+        this.supervisor=supervisor;
     }
     
     @Override
-    public void run(){}
+    public void run(){
+    
+        while (supervisor.fabricaFuncinando) {
+
+            try {
+                Thread.sleep(4000);
+            } catch (InterruptedException ex) {
+                Logger.getLogger(AGVTask.class.getName()).log(Level.SEVERE, null, ex);
+                System.out.println("Error en el sleep del robot recogedor de baterias");
+                Thread.currentThread().interrupt();
+                break;
+            }
+            int idBateriaRecogida=supervisor.recogerBateria();          
+        }   
+    }
 }

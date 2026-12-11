@@ -33,6 +33,8 @@ public class SupervisorCentral {
     Condition cintaLlena;
 
     Condition cintaVacia;
+    
+    int idBateria;
 
     public SupervisorCentral() {
 
@@ -40,8 +42,13 @@ public class SupervisorCentral {
         cintaLlena = lockCinta.newCondition(); //este y cintaVacia son condiciones del ReentrantLock para bloquearlo o desbloquearlo
         cintaVacia = lockCinta.newCondition();
     }
+    
+    
+    public synchronized int generadorIdBateria() {
+        return ++idBateria;    
+    }
 
-    public void suministroBaterisCinta() {
+    public void suministroBateriasCinta(int idBateria) {
 
         lockCinta.lock();
 
@@ -51,7 +58,7 @@ public class SupervisorCentral {
                 cintaLlena.await(); //Detiene el hilo 
             }
 
-            cinta.add(1);//Añade una bateria al array
+            cinta.add(idBateria);//Añade una bateria al array
             cintaVacia.signal();//Manda la señal para desbloquear el lockCinta
 
         } catch (InterruptedException iex) {
@@ -61,19 +68,23 @@ public class SupervisorCentral {
         }
     }
 
-    public void recogerBateria() {
+    public int recogerBateria() {
+        int idBateriaRecogida=0;
         lockCinta.lock();
         try {
             while (cinta.size() == 0) {
                 cintaVacia.await();
             }
-            cinta.remove(1);
+            idBateriaRecogida=cinta.get(0);
+            cinta.remove(0);//recojo la primera bateria de la cinta
+            
             cintaLlena.signal();
         } catch (InterruptedException iex) {
             Thread.currentThread().interrupt();
         } finally {
             lockCinta.unlock();//Cuando acaba desbloquea , siempre se debe ejecutar
         }
+        return idBateriaRecogida;
     }
 
 }

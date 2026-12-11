@@ -10,14 +10,14 @@ package propio.cyberassembly;
  */
 public class CyberAssembly {
 
-    public static SupervisorCentral sp;
+    public static SupervisorCentral supervisor;
     
     
     public static void main(String[] args) {
         
-        sp=new SupervisorCentral();
+        supervisor=new SupervisorCentral();
         
-        AGVTask cargadorBaterias01=new AGVTask(sp);
+        AGVTask cargadorBaterias01=new AGVTask(supervisor);
         
         
         
