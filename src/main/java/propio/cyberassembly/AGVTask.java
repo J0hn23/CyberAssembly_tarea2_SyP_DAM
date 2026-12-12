@@ -37,7 +37,7 @@ public class AGVTask extends Thread {
                 break;
             }
             supervisor.suministroBateriasCinta(id);
-            
+            System.out.println("Depositada en cinta bateria nº: "+id);
         }
     } 
 }

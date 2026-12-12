@@ -21,8 +21,8 @@ public class SupervisorCentral {
     Semaphore registroCentral = new Semaphore(1);//limitas el registro central a 1 y no podran acceder a el mas
 
     boolean superCalentamiento = false;
-    
-    volatile boolean fabricaFuncinando= true;//Controla si la fabrica esta en funcionamiento y el volatile permite que se informe a los hilos del estado de la variable
+
+    volatile boolean fabricaFuncinando = true;//Controla si la fabrica esta en funcionamiento y el volatile permite que se informe a los hilos del estado de la variable
 
     int capacidadCintaBateria = 5;
 
@@ -33,7 +33,7 @@ public class SupervisorCentral {
     Condition cintaLlena;
 
     Condition cintaVacia;
-    
+
     int idBateria;
 
     public SupervisorCentral() {
@@ -42,10 +42,9 @@ public class SupervisorCentral {
         cintaLlena = lockCinta.newCondition(); //este y cintaVacia son condiciones del ReentrantLock para bloquearlo o desbloquearlo
         cintaVacia = lockCinta.newCondition();
     }
-    
-    
+
     public synchronized int generadorIdBateria() {
-        return ++idBateria;    
+        return ++idBateria;
     }
 
     public void suministroBateriasCinta(int idBateria) {
@@ -69,15 +68,16 @@ public class SupervisorCentral {
     }
 
     public int recogerBateria() {
-        int idBateriaRecogida=0;
+        int idBateriaRecogida = 0;
         lockCinta.lock();
         try {
             while (cinta.size() == 0) {
                 cintaVacia.await();
             }
-            idBateriaRecogida=cinta.get(0);
+            idBateriaRecogida = cinta.get(0);
+
+            System.out.println("**Baterias depositas en cinta actualmente: " + cinta.size());
             cinta.remove(0);//recojo la primera bateria de la cinta
-            
             cintaLlena.signal();
         } catch (InterruptedException iex) {
             Thread.currentThread().interrupt();

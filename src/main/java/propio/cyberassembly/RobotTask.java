@@ -11,29 +11,57 @@ import java.util.logging.Logger;
  *
  * @author Jonathan MOB
  */
+public class RobotTask extends Thread {
 
-public class RobotTask extends Thread{
-    
     SupervisorCentral supervisor;
-    
-    public RobotTask(SupervisorCentral supervisor){
-        this.supervisor=supervisor;
+
+    public RobotTask(SupervisorCentral supervisor) {
+        this.supervisor = supervisor;
     }
-    
+
     @Override
-    public void run(){
-    
+    public void run() {
+
         while (supervisor.fabricaFuncinando) {
 
             try {
                 Thread.sleep(4000);
             } catch (InterruptedException ex) {
-                Logger.getLogger(AGVTask.class.getName()).log(Level.SEVERE, null, ex);
+                Logger.getLogger(RobotTask.class.getName()).log(Level.SEVERE, null, ex);
                 System.out.println("Error en el sleep del robot recogedor de baterias");
                 Thread.currentThread().interrupt();
                 break;
             }
-            int idBateriaRecogida=supervisor.recogerBateria();          
-        }   
+
+            try {
+                int idBateriaRecogida = supervisor.recogerBateria();
+                supervisor.estacion.acquire();
+
+                try {
+
+                    System.out.println("Robot ha cogido bateria nº: " + idBateriaRecogida);
+                    Thread.sleep(4000);
+                    System.out.print("Robot soldando bateria");
+                    Thread.sleep(500);
+                    
+                } finally {
+                    supervisor.estacion.release();
+
+                }
+                supervisor.registroCentral.acquire();
+                try {
+                    System.out.println("Registrando en registro central...");
+                    Thread.sleep(1000);
+                } finally {
+                    supervisor.registroCentral.release();
+                }
+
+            } catch (InterruptedException ex) {
+                Logger.getLogger(RobotTask.class.getName()).log(Level.SEVERE, null, ex);
+                System.out.println("Error en el sleep del robot usando estación soldado");
+                Thread.currentThread().interrupt();
+                break;
+            }
+        }
     }
 }

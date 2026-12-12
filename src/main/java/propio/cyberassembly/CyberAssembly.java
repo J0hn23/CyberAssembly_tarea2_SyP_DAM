@@ -18,8 +18,9 @@ public class CyberAssembly {
         supervisor=new SupervisorCentral();
         
         AGVTask cargadorBaterias01=new AGVTask(supervisor);
+        RobotTask robot01=new RobotTask(supervisor);
         
-        
-        
+        cargadorBaterias01.start();
+        robot01.start();
     }
 }
