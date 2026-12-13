@@ -14,9 +14,15 @@ import java.util.logging.Logger;
 public class RobotTask extends Thread {
 
     SupervisorCentral supervisor;
+    CentralSoldadura estacionSoldadura;
+    CintaTransportadora gestionCinta;
 
     public RobotTask(SupervisorCentral supervisor) {
+        
         this.supervisor = supervisor;
+        this.estacionSoldadura=supervisor.estacionSoldadura;
+        this.gestionCinta=supervisor.gestionCinta;
+        
     }
 
     @Override
@@ -34,8 +40,8 @@ public class RobotTask extends Thread {
             }
 
             try {
-                int idBateriaRecogida = supervisor.recogerBateria();
-                supervisor.estacion.acquire();
+                int idBateriaRecogida = gestionCinta.recogerBateria();
+                estacionSoldadura.solicitarEstacion();
 
                 try {
 
@@ -43,9 +49,9 @@ public class RobotTask extends Thread {
                     Thread.sleep(4000);
                     System.out.print("Robot soldando bateria");
                     Thread.sleep(500);
-                    
+
                 } finally {
-                    supervisor.estacion.release();
+                    estacionSoldadura.liberarEstacion();
 
                 }
                 supervisor.registroCentral.acquire();

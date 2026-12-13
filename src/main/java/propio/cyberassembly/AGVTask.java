@@ -15,10 +15,12 @@ import java.util.logging.Logger;
 public class AGVTask extends Thread {
 
     SupervisorCentral supervisor;
+    CintaTransportadora gestionCinta;
     
 
     public AGVTask(SupervisorCentral supervisor) {
         this.supervisor = supervisor;
+        this.gestionCinta=supervisor.gestionCinta;
     }
 
     @Override
@@ -36,7 +38,12 @@ public class AGVTask extends Thread {
                 Thread.currentThread().interrupt();
                 break;
             }
-            supervisor.suministroBateriasCinta(id);
+            try {
+                gestionCinta.suministroBateriasCinta(id);
+            } catch (InterruptedException ex) {
+                Logger.getLogger(AGVTask.class.getName()).log(Level.SEVERE, null, ex);
+                System.out.println("Error en la cinta de suministro");
+            }
             System.out.println("Depositada en cinta bateria nº: "+id);
         }
     } 
