@@ -22,7 +22,7 @@ public class CyberAssembly {
         
         AGVTask cargadorBaterias01=new AGVTask(supervisor);
         RobotTask robot01=new RobotTask(supervisor);
-        Dashbroad dash=new Dashbroad(supervisor.gestionCinta,supervisor.estacionSoldadura);
+        DashboardTask dash=new DashboardTask(supervisor.gestionCinta,supervisor.estacionSoldadura);
         
         cargadorBaterias01.start();
         robot01.start();

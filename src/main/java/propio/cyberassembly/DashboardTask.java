@@ -8,13 +8,13 @@ package propio.cyberassembly;
  *
  * @author John
  */
-public class Dashbroad extends Thread {
+public class DashboardTask extends Thread {
 
     
     CintaTransportadora cinta;
     CentralSoldadura estacion;
 
-    public Dashbroad(CintaTransportadora cinta, CentralSoldadura estacion) {
+    public DashboardTask(CintaTransportadora cinta, CentralSoldadura estacion) {
         this.cinta = cinta;
         this.estacion = estacion;
     }
