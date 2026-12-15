@@ -30,13 +30,12 @@ public class AGVTask extends Thread {
 
            int id=supervisor.generadorIdBateria();
 
-            try {
+            try {//este sleep simula el trabajo
                 Thread.sleep(3000);
             } catch (InterruptedException ex) {
-                Logger.getLogger(AGVTask.class.getName()).log(Level.SEVERE, null, ex);
-                System.out.println("Error en el sleep del suministrador de baterias");
+                System.out.println("Interrumpido en el sleep del suministrador de baterias");
                 Thread.currentThread().interrupt();
-                break;
+                break;// este se lanza cuando se interrumpe el hilo, el de abajo tb
             }
             try {
                 gestionCinta.suministroBateriasCinta(id);

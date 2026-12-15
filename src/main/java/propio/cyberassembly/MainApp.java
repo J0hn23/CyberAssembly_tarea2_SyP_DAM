@@ -9,9 +9,9 @@ import java.util.logging.Logger;
 
 /**
  *
- * @author John
+ * @author Jonathan MOB
  */
-public class CyberAssembly {
+public class MainApp {
 
     public static SupervisorCentral supervisor;
 

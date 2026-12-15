@@ -6,7 +6,7 @@ import java.util.logging.Logger;
 
 /**
  *
- * @author John
+ * @author Jonathan MOB
  */
 import java.util.concurrent.Semaphore;
 

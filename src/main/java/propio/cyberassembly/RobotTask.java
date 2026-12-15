@@ -55,9 +55,10 @@ public class RobotTask extends Thread {
                     System.out.print("Robot soldando bateria");
                     
                     }
-                    Thread.sleep(1000);
+                    Thread.sleep(3000);
 
                 } finally {
+                    Thread.sleep(2000);
                     estacionSoldadura.liberarEstacion();
 
                 }
@@ -73,8 +74,7 @@ public class RobotTask extends Thread {
                 }
 
             } catch (InterruptedException ex) {
-                Logger.getLogger(RobotTask.class.getName()).log(Level.SEVERE, null, ex);
-                System.out.println("Error en el sleep del robot usando estación soldado");
+                System.out.println("Interrupción en el sleep del robot usando estación soldadora");
                 Thread.currentThread().interrupt();
                 break;
             }

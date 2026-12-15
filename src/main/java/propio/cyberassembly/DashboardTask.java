@@ -9,7 +9,7 @@ import java.util.logging.Logger;
 
 /**
  *
- * @author John
+ * @author Jonathan MOB
  */
 public class DashboardTask extends Thread {
 
