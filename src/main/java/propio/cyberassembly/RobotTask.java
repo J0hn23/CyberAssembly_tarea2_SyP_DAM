@@ -31,6 +31,11 @@ public class RobotTask extends Thread {
         while (supervisor.fabricaFuncinando) {
 
             try {
+
+                if(!supervisor.comprobacionSupercalentamiento()){
+                break;
+                } //Esto hace que el robot salga del while
+                
                 Thread.sleep(4000);
             } catch (InterruptedException ex) {
                 Logger.getLogger(RobotTask.class.getName()).log(Level.SEVERE, null, ex);
@@ -44,11 +49,13 @@ public class RobotTask extends Thread {
                 estacionSoldadura.solicitarEstacion();
 
                 try {
-
+                    synchronized(System.out){
                     System.out.println("Robot ha cogido bateria nº: " + idBateriaRecogida);
-                    Thread.sleep(4000);
+                    
                     System.out.print("Robot soldando bateria");
-                    Thread.sleep(500);
+                    
+                    }
+                    Thread.sleep(4000);
 
                 } finally {
                     estacionSoldadura.liberarEstacion();
@@ -56,8 +63,11 @@ public class RobotTask extends Thread {
                 }
                 supervisor.registroCentral.acquire();
                 try {
+                    synchronized(System.out){
                     System.out.println("Registrando en registro central...");
-                    Thread.sleep(1000);
+                   
+                    }
+                     Thread.sleep(1000);
                 } finally {
                     supervisor.registroCentral.release();
                 }

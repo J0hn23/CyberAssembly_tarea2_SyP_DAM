@@ -9,6 +9,8 @@ import java.util.List;
 import java.util.concurrent.Semaphore;
 import java.util.concurrent.locks.Condition;
 import java.util.concurrent.locks.ReentrantLock;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  *
@@ -27,13 +29,37 @@ public class SupervisorCentral {
     CentralSoldadura estacionSoldadura = new CentralSoldadura();
 
     int idBateria;
+    
 
     public synchronized int generadorIdBateria() {
         return ++idBateria;
     }
-}
-    
-    
-    
 
+    public synchronized boolean comprobacionSupercalentamiento() {
+
+        while (superCalentamiento) {
+            try {
+                wait();
+            } catch (InterruptedException ex) {
+                Thread.currentThread().interrupt();
+                Logger.getLogger(SupervisorCentral.class.getName()).log(Level.SEVERE, null, ex);
+                System.out.println("PARADA DE ROBOTS POR SOBRECALENTAMIENTO");
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public synchronized void activarSupercalentamiento() {
+        superCalentamiento = true;
+         System.out.println("SUPERCALENTAMIENTO ACTIVADO");
+    }
+
+    public synchronized void desactivarSupercalentamiento() {
+        superCalentamiento = false;
+        notifyAll();
+         System.out.println("Supercalentamiento desactivado Robots iniciados");
+    }
+
+}//fin de clase
 

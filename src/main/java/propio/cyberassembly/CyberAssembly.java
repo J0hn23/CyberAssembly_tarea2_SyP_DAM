@@ -4,6 +4,9 @@
 
 package propio.cyberassembly;
 
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
 /**
  *
  * @author John
@@ -11,16 +14,21 @@ package propio.cyberassembly;
 public class CyberAssembly {
 
     public static SupervisorCentral supervisor;
-    
-    
+   
+ 
     public static void main(String[] args) {
         
         supervisor=new SupervisorCentral();
         
         AGVTask cargadorBaterias01=new AGVTask(supervisor);
         RobotTask robot01=new RobotTask(supervisor);
+        Dashbroad dash=new Dashbroad(supervisor.gestionCinta,supervisor.estacionSoldadura);
         
         cargadorBaterias01.start();
         robot01.start();
+        dash.start(); 
+        
+               
+          
     }
 }

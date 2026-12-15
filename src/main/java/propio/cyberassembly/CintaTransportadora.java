@@ -15,8 +15,6 @@ import java.util.logging.Logger;
  *
  * @author John
  */
-
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.locks.Condition;
@@ -34,10 +32,8 @@ public class CintaTransportadora {
 
     private List<Integer> cinta = new ArrayList<>();
 
-    
-    
     // Método utilizado por los AGV para depositar baterías
-    public void suministroBateriasCinta(int idBateria)throws InterruptedException {
+    public void suministroBateriasCinta(int idBateria) throws InterruptedException {
 
         lockCinta.lock();
 
@@ -85,5 +81,10 @@ public class CintaTransportadora {
         } finally {
             lockCinta.unlock();
         }
+    }
+
+    public int getBateriasEnCinta() {
+        if (cinta==null) return 0; 
+        return cinta.size();
     }
 }

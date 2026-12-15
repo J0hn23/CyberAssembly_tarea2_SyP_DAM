@@ -44,7 +44,9 @@ public class AGVTask extends Thread {
                 Logger.getLogger(AGVTask.class.getName()).log(Level.SEVERE, null, ex);
                 System.out.println("Error en la cinta de suministro");
             }
+            synchronized(System.out){
             System.out.println("Depositada en cinta bateria nº: "+id);
+            }
         }
     } 
 }

@@ -24,4 +24,9 @@ public class CentralSoldadura {
     public void liberarEstacion() {
         estaciones.release();
     }
+    
+    public int getEstacionesOcupadas(){
+    
+        return 3-estaciones.availablePermits();
+    }
 }
