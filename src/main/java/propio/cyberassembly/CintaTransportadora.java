@@ -49,9 +49,8 @@ public class CintaTransportadora {
 
             // Avisamos a los robots que esperan una batería
             cintaVacia.signal();
-
         } finally {
-            lockCinta.unlock();
+            lockCinta.unlock();//Siempre hay que desbloquearlo por eso el finally
         }
     }
 
@@ -61,8 +60,15 @@ public class CintaTransportadora {
         lockCinta.lock();
 
         try {
-            while (cinta.isEmpty()) {
+            while (cinta.isEmpty()) {//Si la cinta esta vacia la bloquea
                 cintaVacia.await();
+            }
+            
+             try {
+                Thread.sleep(4000);
+            } catch (InterruptedException ex) {
+                Logger.getLogger(AGVTask.class.getName()).log(Level.SEVERE, null, ex);
+                System.out.println("Error en el suministro de baterias");                       
             }
 
             int idBateriaRecogida = cinta.remove(0);

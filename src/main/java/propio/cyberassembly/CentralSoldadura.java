@@ -30,3 +30,5 @@ public class CentralSoldadura {
         return 3-estaciones.availablePermits();
     }
 }
+
+        

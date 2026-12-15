@@ -60,6 +60,16 @@ public class SupervisorCentral {
         notifyAll();
          System.out.println("Supercalentamiento desactivado Robots iniciados");
     }
+    
+    public synchronized void detenerFabrica() {
+        fabricaFuncinando = false;
+        superCalentamiento = false;
+        notifyAll();
+    }
+    
+   
+    
+    
 
 }//fin de clase
 

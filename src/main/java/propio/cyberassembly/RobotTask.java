@@ -36,11 +36,11 @@ public class RobotTask extends Thread {
                 break;
                 } //Esto hace que el robot salga del while
                 
-                Thread.sleep(4000);
+                Thread.sleep(1000);
             } catch (InterruptedException ex) {
                 Logger.getLogger(RobotTask.class.getName()).log(Level.SEVERE, null, ex);
                 System.out.println("Error en el sleep del robot recogedor de baterias");
-                Thread.currentThread().interrupt();
+                Thread.currentThread().interrupt();//despierta los hilos sleep(), await() o wait()
                 break;
             }
 
@@ -55,7 +55,7 @@ public class RobotTask extends Thread {
                     System.out.print("Robot soldando bateria");
                     
                     }
-                    Thread.sleep(4000);
+                    Thread.sleep(1000);
 
                 } finally {
                     estacionSoldadura.liberarEstacion();

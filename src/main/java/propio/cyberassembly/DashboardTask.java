@@ -4,13 +4,15 @@
  */
 package propio.cyberassembly;
 
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
 /**
  *
  * @author John
  */
 public class DashboardTask extends Thread {
 
-    
     CintaTransportadora cinta;
     CentralSoldadura estacion;
 
@@ -19,27 +21,25 @@ public class DashboardTask extends Thread {
         this.estacion = estacion;
     }
 
-   
-
     @Override
-public void run() {
+    public void run() {
 
-    while (true) {
+        while (true) {
 
-        synchronized (System.out) {
-            System.out.println("----------Dashboard----------");
-            System.out.println("Baterias en cinta: " + cinta.getBateriasEnCinta());
-            System.out.println("Estaciones ocupadas: " + estacion.getEstacionesOcupadas());
-            System.out.println("-----------------------------");
-        }
+            synchronized (System.out) {
+                System.out.println("----------Dashboard----------");
+                System.out.println("||Baterias en cinta: " + cinta.getBateriasEnCinta());
+                System.out.println("||Estaciones ocupadas: " + estacion.getEstacionesOcupadas());
+                System.out.println("-----------------------------");
+            }
 
-        try {
-            Thread.sleep(2000);
-        } catch (InterruptedException ex) {
-            Thread.currentThread().interrupt();
-            break;
+            try {
+                Thread.sleep(3000);
+            } catch (InterruptedException ex) {
+                Thread.currentThread().interrupt();
+                break;
+            }
         }
     }
-}
 
 }
